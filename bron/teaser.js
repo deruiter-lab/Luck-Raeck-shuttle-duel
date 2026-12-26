@@ -1,10 +1,10 @@
-/* Lucky op de teaserpagina. Zolang hij niet geladen is (of niet kan), blijft het plaatje lucky.webp staan. */
+/* Lucy op de teaserpagina. Zolang ze niet geladen is (of niet kan), blijft het plaatje lucky.webp staan. */
 import { Lucky } from './lucky.js';
 import { omgeving } from './hal.js';
 const vak = document.getElementById('lucky'), foto = vak.querySelector('img');
 const rustig = matchMedia('(prefers-reduced-motion: reduce)');
 async function start() {
-  try { await document.fonts.load('400 172px "Lilita One"', 'Lucky'); } catch (e) { }
+  try { await document.fonts.load('400 172px "Lilita One"', 'Lucy'); } catch (e) { }
   const doek = document.createElement('canvas'); doek.setAttribute('aria-hidden', 'true');
   const L = new Lucky(doek, omgeving);
   L.zet('racket');
