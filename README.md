@@ -1,6 +1,6 @@
 # app.luck-raeck.nl: teaserpagina
 
-Tijdelijke pagina voor de Shuttle-school van badmintonvereniging Luck Raeck. GitHub Pages zet deze map online op https://app.luck-raeck.nl/ (zie `CNAME`).
+Tijdelijke pagina voor de Shuttle-school van badmintonvereniging Luck Raeck. GitHub Pages zet deze map online op https://app.luck-raeck.nl/ (zie `CNAME`), vanaf de tak `gh-pages`. Zet een wijziging dus op `main` én op `gh-pages`.
 
 **Als de app klaar is:** haal hier eerst het domein weg (bestand `CNAME`) en stel het daarna in bij de repository van de app. De DNS van de club hoeft dan niet te veranderen.
 
