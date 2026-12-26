@@ -38,6 +38,11 @@ h1 span{display:block;font-size:.5em;font-weight:600;line-height:1.25;color:#fff
 .open{margin-top:.5em;font:600 clamp(21px,5.8vw,30px)/1.25 Fredoka,"Trebuchet MS",sans-serif}
 .uitleg{margin:.6em auto 0;max-width:25em;color:#e3e8ff}
 .club{grid-area:club;color:#e3e8ff;font-size:.9em}
+.luister{margin-top:.9em;display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:.5em 1.25em .5em .95em;border:0;border-radius:999px;background:#ff9a3d;color:#1d1d55;font:700 clamp(19px,5vw,23px)/1.1 Fredoka,"Trebuchet MS",sans-serif;cursor:pointer;box-shadow:0 5px 0 #c96a14;-webkit-tap-highlight-color:transparent}
+.luister:active{transform:translateY(3px);box-shadow:0 2px 0 #c96a14}
+.luister:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.luister svg{width:1.35em;height:1.35em;flex:none}
+.luister .stop,.luister.aan .speel{display:none}.luister.aan .stop{display:block}
 a{color:#fff;font-weight:inherit;text-underline-offset:.2em;display:inline-block;padding:.6em 0}
 a:focus-visible{outline:3px solid #ff9a3d;outline-offset:3px;border-radius:4px}
 @media (min-width:760px) and (min-aspect-ratio:1/1){
@@ -51,7 +56,7 @@ h1{font-size:clamp(44px,min(6.2vw,15vh),74px)}
 main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(0,1.3fr) minmax(0,1fr);justify-items:start;text-align:left}
 .logo{width:120px}h1{font-size:clamp(32px,6.5vw,44px)}.uitleg{margin-inline:0}}
 @media (max-height:600px) and (orientation:portrait){.logo{width:130px}main{grid-template-rows:auto minmax(150px,1fr) auto auto}}
-@media (max-height:420px) and (orientation:landscape){main{gap:4px 20px;padding-block:12px 6px}.logo{width:104px}.open{font-size:20px}body{font-size:16px}.uitleg{margin-top:.3em}}
+@media (max-height:420px) and (orientation:landscape){main{gap:4px 20px;padding-block:12px 6px}.logo{width:104px}.open{font-size:20px}body{font-size:16px}.uitleg{margin-top:.3em}.luister{min-height:44px;margin-top:.5em;font-size:18px}}
 </style>
 </head>
 <body>
@@ -63,9 +68,11 @@ main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(
 <h1><span>Luck Raeck’s</span>Shuttle-school</h1>
 <p class="open">Binnenkort gaan we open!</p>
 <p class="uitleg">Lucy slaat zich alvast warm. Straks leer je hier spelenderwijs badminton, van je eerste service tot een hele wedstrijd.</p>
+<button class="luister" id="luister" type="button"><svg class="speel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg><span>Luister naar Lucy</span></button>
 </div>
 <p class="club"><a href="https://www.luck-raeck.nl/">Naar de website van Luck Raeck</a></p>
 </main>
-<script src="lucky.js?v=2" defer></script>
+<script src="stem.js" defer></script>
+<script src="lucky.js?v=3" defer></script>
 </body>
 </html>

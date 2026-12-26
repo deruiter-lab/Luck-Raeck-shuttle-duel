@@ -12,7 +12,9 @@ async function start() {
   maat(); let vorig = 0, stop = false;
   doek.addEventListener('webglcontextlost', () => { stop = true; doek.remove(); foto.style.visibility = ''; });
   addEventListener('resize', maat);
-  const beeld = nu => { if (stop) return; L.teken(vorig ? (nu - vorig) / 1000 : 0); vorig = nu; if (!doek.isConnected) { vak.append(doek); foto.style.visibility = 'hidden'; } requestAnimationFrame(beeld); };
+  const beeld = nu => { if (stop) return; const dt = vorig ? (nu - vorig) / 1000 : 0, hard = window.lucyStem ? window.lucyStem() : 0; /* mond beweegt mee met de opname */
+    L.praat = hard > 0 ? L.praat + (hard - L.praat) * Math.min(1, dt * 26) : L.praat * Math.max(0, 1 - dt * 14); if (L.praat < .02) L.praat = 0;
+    L.teken(dt); vorig = nu; if (!doek.isConnected) { vak.append(doek); foto.style.visibility = 'hidden'; } requestAnimationFrame(beeld); };
   requestAnimationFrame(beeld);
 }
 if (!rustig.matches) start().catch(() => { });
