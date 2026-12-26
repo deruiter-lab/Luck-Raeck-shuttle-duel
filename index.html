@@ -42,7 +42,7 @@ h1 span{display:block;font-size:.5em;font-weight:600;line-height:1.25;color:#fff
 .luister:active{transform:translateY(3px);box-shadow:0 2px 0 #c96a14}
 .luister:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .luister svg{width:1.35em;height:1.35em;flex:none}
-.luister .stop,.luister.aan .speel{display:none}.luister.aan .stop{display:block}
+.luister .stop,.luister .opnieuw,.luister.aan .speel,.luister.weer .speel{display:none}.luister.aan .stop,.luister.weer .opnieuw{display:block}
 a{color:#fff;font-weight:inherit;text-underline-offset:.2em;display:inline-block;padding:.6em 0}
 a:focus-visible{outline:3px solid #ff9a3d;outline-offset:3px;border-radius:4px}
 @media (min-width:760px) and (min-aspect-ratio:1/1){
@@ -68,11 +68,11 @@ main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(
 <h1><span>Luck Raeck’s</span>Shuttle-school</h1>
 <p class="open">Binnenkort gaan we open!</p>
 <p class="uitleg">Ontdek straks spelenderwijs met Lucy hoe badminton werkt: de regels, de punten en de slimste slagen.</p>
-<button class="luister" id="luister" type="button"><svg class="speel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg><span>Luister naar Lucy</span></button>
+<button class="luister" id="luister" type="button"><svg class="speel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg><svg class="opnieuw" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M6.300 7.200A7.500 7.500 0 1 1 4.500 12"/><path fill="currentColor" d="M3 3.200v7.300h7.300z"/></svg><span>Luister naar Lucy</span></button>
 </div>
 <p class="club"><a href="https://www.luck-raeck.nl/">Naar de website van Luck Raeck</a></p>
 </main>
-<script src="stem.js" defer></script>
+<script src="stem.js?v=2" defer></script>
 <script src="lucky.js?v=3" defer></script>
 </body>
 </html>
