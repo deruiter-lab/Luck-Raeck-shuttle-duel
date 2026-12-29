@@ -11,7 +11,7 @@
     tekst.textContent = nu ? 'Stop' : begonnen ? 'Nog een keer' : 'Luister naar Lucy';
   };
   const stop = () => { geluid.pause(); geluid.currentTime = 0; zet(false); };
-  const lees = () => geluid.play().then(() => zet(true)).catch(() => { if (aan) zet(false); });
+  const lees = () => geluid.play().then(() => { if (document.querySelector('dialog[open]')) stop(); else zet(true); }).catch(() => { if (aan) zet(false); });
   knop.addEventListener('click', () => aan ? stop() : lees());
   /* elke aanraking of toets telt; welke daarvan geluid mag starten verschilt per browser, dus proberen we ze allemaal */
   const eerste = e => { if (!begonnen && !(e.target.closest && e.target.closest('a,button'))) lees(); };
@@ -21,5 +21,7 @@
   const vanzelf = () => { if (!document.hidden && !begonnen) lees(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (aan) stop(); } else vanzelf(); });
   vanzelf();
+  /* voor de video: Lucy stopt met voorlezen en begint daarna niet meer vanzelf */
+  window.lucyStil = () => { if (aan) stop(); else { geluid.pause(); geluid.currentTime = 0; } begonnen = true; };
   window.lucyStem = () => aan && !geluid.paused ? (+MOND[Math.floor(geluid.currentTime * 20)] || 0) / 9 : 0;
 })();

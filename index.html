@@ -38,7 +38,14 @@ h1 span{display:block;font-size:.5em;font-weight:600;line-height:1.25;color:#fff
 .open{margin-top:.5em;font:600 clamp(21px,5.8vw,30px)/1.25 Fredoka,"Trebuchet MS",sans-serif}
 .uitleg{margin:.6em auto 0;max-width:25em;color:#e3e8ff}
 .club{grid-area:club;color:#e3e8ff;font-size:.9em}
-.luister{margin-top:.9em;display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:.5em 1.25em .5em .95em;border:0;border-radius:999px;background:#ff9a3d;color:#1d1d55;font:700 clamp(19px,5vw,23px)/1.1 Fredoka,"Trebuchet MS",sans-serif;cursor:pointer;box-shadow:0 5px 0 #c96a14;-webkit-tap-highlight-color:transparent}
+.knoppen{margin-top:.9em;display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center}
+.luister{display:inline-flex;align-items:center;gap:.55em;min-height:52px;padding:.5em 1.25em .5em .95em;border:0;border-radius:999px;background:#ff9a3d;color:#1d1d55;font:700 clamp(19px,5vw,23px)/1.1 Fredoka,"Trebuchet MS",sans-serif;cursor:pointer;box-shadow:0 5px 0 #c96a14;-webkit-tap-highlight-color:transparent}
+.luister.video{background:#fff;box-shadow:0 5px 0 #a9b3ee}
+.luister.video:active{box-shadow:0 2px 0 #a9b3ee}
+#film{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:rgba(10,12,50,.94);overflow:hidden}
+#film video{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;display:block}
+#film button{position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#fff;color:#1d1d55;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 10px rgba(5,8,50,.5)}
+#film button svg{width:26px;height:26px}#film button:focus-visible{outline:3px solid #ff9a3d;outline-offset:3px}
 .luister:active{transform:translateY(3px);box-shadow:0 2px 0 #c96a14}
 .luister:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .luister svg{width:1.35em;height:1.35em;flex:none}
@@ -51,12 +58,12 @@ main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(
 #lucky{max-width:none;align-self:center;height:min(78vh,620px)}
 .tekst{align-self:center}
 h1{font-size:clamp(44px,min(6.2vw,15vh),74px)}
-.uitleg{margin-inline:0}}
+.uitleg{margin-inline:0}.knoppen{justify-content:flex-start}}
 @media (min-aspect-ratio:1/1) and (max-width:759px){
 main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(0,1.3fr) minmax(0,1fr);justify-items:start;text-align:left}
-.logo{width:120px}h1{font-size:clamp(32px,6.5vw,44px)}.uitleg{margin-inline:0}}
+.logo{width:120px}h1{font-size:clamp(32px,6.5vw,44px)}.uitleg{margin-inline:0}.knoppen{justify-content:flex-start}}
 @media (max-height:600px) and (orientation:portrait){.logo{width:130px}main{grid-template-rows:auto minmax(150px,1fr) auto auto}}
-@media (max-height:420px) and (orientation:landscape){main{gap:4px 20px;padding-block:12px 6px}.logo{width:104px}.open{font-size:20px}body{font-size:16px}.uitleg{margin-top:.3em}.luister{min-height:44px;margin-top:.5em;font-size:18px}}
+@media (max-height:420px) and (orientation:landscape){main{gap:4px 20px;padding-block:12px 6px}.logo{width:104px}.open{font-size:20px}body{font-size:16px}.uitleg{margin-top:.3em}.knoppen{margin-top:.5em}.luister{min-height:44px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -68,11 +75,16 @@ main{grid-template:"logo lucky" auto "tekst lucky" 1fr "club lucky" auto/minmax(
 <h1><span>Luck Raeck’s</span>Shuttle-school</h1>
 <p class="open">Binnenkort gaan we open!</p>
 <p class="uitleg">Ontdek straks spelenderwijs met Lucy hoe badminton werkt: de regels, de punten en de slimste slagen.</p>
+<div class="knoppen">
+<button class="luister video" id="video" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M7 5l12 7-12 7z"/></svg><span>Bekijk de video</span></button>
 <button class="luister" id="luister" type="button"><svg class="speel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg><svg class="opnieuw" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M6.300 7.200A7.500 7.500 0 1 1 4.500 12"/><path fill="currentColor" d="M3 3.200v7.300h7.300z"/></svg><span>Luister naar Lucy</span></button>
+</div>
 </div>
 <p class="club"><a href="https://www.luck-raeck.nl/">Naar de website van Luck Raeck</a></p>
 </main>
-<script src="stem.js?v=5" defer></script>
+<dialog id="film" aria-label="Video van de Shuttle-school"><button type="button" aria-label="Video sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button><video src="promo.mp4?v=1" poster="promo.jpg?v=1" preload="none" playsinline controls width="720" height="1280"></video></dialog>
+<script src="stem.js?v=6" defer></script>
+<script src="film.js?v=1" defer></script>
 <script src="lucky.js?v=3" defer></script>
 </body>
 </html>

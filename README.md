@@ -10,3 +10,5 @@ De app bewaart voortgang per webadres. Wat kinderen op het oude github.io-adres 
 
     npm install --no-save three@0.187.0 esbuild
     npx esbuild bron/teaser.js --bundle --minify --format=iife --target=safari15 --charset=utf8 --outfile=lucky.js
+
+`promo.mp4` is de staande promovideo met "Binnenkort op" in het eindbeeld (`film.js` opent hem). De gewone versie heeft "Speel mee op" en staat bij de projectbestanden.
