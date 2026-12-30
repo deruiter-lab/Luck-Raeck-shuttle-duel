@@ -6,6 +6,7 @@ De officiële plek van de Shuttle-school van badmintonvereniging Luck Raeck. Git
 
 | Versie | Datum | Gelijk aan |
 |---|---|---|
+| 2.0.1 | 30 december 2026 | 2.0 test 28 |
 | 2.0 | 30 december 2026 | 2.0 test 27 |
 
 De teaserpagina van voor de livegang staat in de tak `teaser`.
