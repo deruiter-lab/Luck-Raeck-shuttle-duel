@@ -1,14 +1,11 @@
-# app.luck-raeck.nl: teaserpagina
+# Shuttle-school 2.0: app.luck-raeck.nl
 
-Tijdelijke pagina voor de Shuttle-school van badmintonvereniging Luck Raeck. GitHub Pages zet deze map online op https://app.luck-raeck.nl/ (zie `CNAME`), vanaf de tak `gh-pages`. Zet een wijziging dus op `main` én op `gh-pages`.
+De officiële plek van de Shuttle-school van badmintonvereniging Luck Raeck. GitHub Pages zet de tak `gh-pages` online op https://app.luck-raeck.nl/ (zie `CNAME`). `main` is altijd gelijk aan `gh-pages`.
 
-**Als de app klaar is:** haal hier eerst het domein weg (bestand `CNAME`) en stel het daarna in bij de repository van de app. De DNS van de club hoeft dan niet te veranderen.
+**Wijzig deze bestanden niet met de hand.** Ze worden gebouwd uit de broncode met `bouw.py` (soort `echt`). Een nieuwe versie gaat eerst naar de testserver, en pas na akkoord van Jos hierheen.
 
-De app bewaart voortgang per webadres. Wat kinderen op het oude github.io-adres hebben gespaard, gaat niet vanzelf mee naar het nieuwe adres.
+| Versie | Datum | Gelijk aan |
+|---|---|---|
+| 2.0 | 30 december 2026 | 2.0 test 27 |
 
-`lucky.js` opnieuw maken:
-
-    npm install --no-save three@0.187.0 esbuild
-    npx esbuild bron/teaser.js --bundle --minify --format=iife --target=safari15 --charset=utf8 --outfile=lucky.js
-
-`promo.mp4` is de staande promovideo met "Binnenkort op" in het eindbeeld (`film.js` opent hem). De gewone versie heeft "Speel mee op" en staat bij de projectbestanden.
+De teaserpagina van voor de livegang staat in de tak `teaser`.
